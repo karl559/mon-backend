@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  # Conteneur PostgreSQL
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: monutilisateur
+      POSTGRES_PASSWORD: monmotdepasse
+      POSTGRES_DB: monbackend
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Conteneur Node.js
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      JWT_SECRET: monsecretjwt123
+      DB_USER: monutilisateur
+      DB_HOST: db
+      DB_NAME: monbackend
+      DB_PASSWORD: monmotdepasse
+      DB_PORT: 5432
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:
